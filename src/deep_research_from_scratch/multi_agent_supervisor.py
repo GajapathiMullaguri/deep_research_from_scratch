@@ -68,7 +68,7 @@ except ImportError:
 # ===== CONFIGURATION =====
 
 supervisor_tools = [ConductResearch, ResearchComplete, think_tool]
-supervisor_model = init_chat_model(model="groq:qwen/qwen3-32b")
+supervisor_model = init_chat_model(model="groq:meta-llama/llama-4-scout-17b-16e-instruct")
 supervisor_model_with_tools = supervisor_model.bind_tools(supervisor_tools)
 
 # System constants

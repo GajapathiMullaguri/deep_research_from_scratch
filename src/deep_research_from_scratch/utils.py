@@ -20,9 +20,16 @@ from deep_research_from_scratch.prompts import summarize_webpage_prompt
 
 # ===== UTILITY FUNCTIONS =====
 
+# def get_today_str() -> str:
+#     """Get current date in a human-readable format."""
+#     return datetime.now().strftime("%a %b %-d, %Y")
+
 def get_today_str() -> str:
     """Get current date in a human-readable format."""
-    return datetime.now().strftime("%a %b %-d, %Y")
+    # The %-d format specifier is not portable. A safer way is to use .lstrip('0')
+    date_obj = datetime.now()
+    day_str = str(date_obj.day).lstrip('0')  # Remove leading zero for single-digit days
+    return date_obj.strftime(f"%a %b {day_str}, %Y")
 
 def get_current_dir() -> Path:
     """Get the current directory of the module.
